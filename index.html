@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>Расписание 9Г — Емельяновская СОШ №1</title>
+  <link id="manifest-link" rel="manifest" href="" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent: #0ea5e9;
+      --danger: #dc2626;
+      --ok: #16a34a;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #263248;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 16px 72px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 { margin: 0; font-size: 1.25rem; }
+    .sub { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    button, .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    button.primary:hover { background: var(--primary-hover); }
+    button.danger { color: var(--danger); border-color: rgba(220, 38, 38, 0.35); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab {
+      border-radius: 999px;
+      padding: 8px 14px;
+      white-space: nowrap;
+      background: var(--surface);
+    }
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .lesson-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .lesson {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+
+    .num {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--primary);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+    }
+
+    .lesson-title { font-weight: 700; font-size: 1rem; }
+    .lesson-meta { color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
+    .room-badge {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-weight: 600;
+      color: var(--text);
+      margin-left: 6px;
+    }
+
+    .row-actions { display: flex; gap: 4px; }
+    .row-actions button { padding: 6px 8px; font-size: 0.82rem; }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: 110px 1fr 120px auto;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-form { grid-template-columns: 1fr 1fr; }
+      .grid-form button { grid-column: span 2; }
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    textarea { min-height: 120px; resize: vertical; }
+
+    .empty {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    .widget-box {
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      color: #fff;
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .widget-box .muted { color: rgba(255, 255, 255, 0.82); font-size: 0.86rem; }
+    .widget-lesson { font-size: 1.35rem; font-weight: 800; margin: 6px 0; }
+    .widget-mini {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .preview-list { margin: 10px 0; padding-left: 18px; font-size: 0.9rem; }
+    .status { font-size: 0.86rem; color: var(--ok); min-height: 20px; margin-top: 6px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Расписание 9Г</h1>
+        <div class="sub">Ручное обновление · Емельяновская СОШ №1</div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://sh1-emelyanovo-r04.gosweb.gosuslugi.ru/glavnoe/raspisanie/" target="_blank" rel="noopener">Сайт школы</a>
+        <button id="toggle-widget" type="button">Виджет</button>
+        <button id="toggle-theme" type="button">Тема</button>
+      </div>
+    </header>
+
+    <section id="widget-section" class="card hidden">
+      <div class="card-head">
+        <strong>Виджет рабочего стола (предпросмотр)</strong>
+        <button id="close-widget" type="button">Скрыть</button>
+      </div>
+      <div class="widget-box" id="widget-content"></div>
+    </section>
+
+    <nav class="tabs" id="day-tabs"></nav>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <strong id="day-heading">Понедельник</strong>
+          <div class="sub" id="updated-label">Данные сохраняются локально</div>
+        </div>
+        <div class="actions">
+          <select id="copy-target">
+            <option value="">Копировать день в…</option>
+            <option value="ALL">Всю неделю</option>
+          </select>
+          <button id="copy-day-btn" type="button">Копировать</button>
+          <button id="clear-day-btn" class="danger" type="button">Очистить день</button>
+        </div>
+      </div>
+
+      <div class="lesson-list" id="lesson-list"></div>
+
+      <form class="grid-form" id="add-lesson-form">
+        <input type="text" id="time-input" placeholder="08:30-09:15" />
+        <input type="text" id="subject-input" placeholder="Предмет (например, Алгебра)" required />
+        <input type="text" id="room-input" placeholder="Каб. 204" />
+        <button type="submit" class="primary">Добавить</button>
+      </form>
+      <div class="status" id="status-msg"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <strong>Быстрый импорт текстом</strong>
+        <button id="preview-import-btn" type="button">Предпросмотр</button>
+      </div>
+      <textarea id="import-text" placeholder="Примеры строк:
+1. Алгебра - 204
+2. Русский язык каб. 112
+08:30-09:15 Физика (310)"></textarea>
+      <ul class="preview-list" id="import-preview"></ul>
+      <div class="actions">
+        <button id="apply-import-btn" class="primary" type="button">Заменить день из текста</button>
+        <button id="append-import-btn" type="button">Добавить в конец дня</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <strong>Резервная копия (JSON)</strong>
+      </div>
+      <div class="actions">
+        <button id="export-json-btn" type="button">Скачать raspisanie-9g.json</button>
+        <label class="btn">
+          Импорт JSON
+          <input type="file" id="import-json-file" accept=".json,application/json" hidden />
+        </ 
